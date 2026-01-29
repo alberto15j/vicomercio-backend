@@ -1,0 +1,16 @@
+import express from 'express';
+import { auth } from '../middlewares/auth.js';
+import { getClientProfile, updateClientProfile, getClientOrders, getClientOrderById, getClientCart, addToCartClient, updateCartQtyClient, removeFromCartClient, clearCartClient, saveAddress, getAddresses } from '../controllers/clientController.js';
+const router = express.Router();
+router.get('/profile', auth, getClientProfile);
+router.put('/profile', auth, updateClientProfile);
+router.get('/orders', auth, getClientOrders);
+router.get('/orders/:id', auth, getClientOrderById);
+router.get('/cart', auth, getClientCart);
+router.post('/cart', auth, addToCartClient);
+router.put('/cart/:productId', auth, updateCartQtyClient);
+router.delete('/cart/:productId', auth, removeFromCartClient);
+router.delete('/cart', auth, clearCartClient);
+router.post('/address', auth, saveAddress);
+router.get('/address', auth, getAddresses);
+export default router;

@@ -1,0 +1,10 @@
+import express from 'express';
+import { auth } from '../middlewares/auth.js';
+import { getCart, addToCart, updateCartQty, removeFromCart, clearCart } from '../controllers/cartController.js';
+const router = express.Router();
+router.get('/', auth, getCart);
+router.post('/', auth, addToCart);
+router.put('/:productId', auth, updateCartQty);
+router.delete('/:productId', auth, removeFromCart);
+router.delete('/', auth, clearCart);
+export default router;
